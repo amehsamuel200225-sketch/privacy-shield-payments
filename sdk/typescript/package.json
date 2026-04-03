@@ -1,0 +1,17 @@
+{
+  "name": "@privacy-shield/sdk",
+  "version": "0.1.0",
+  "description": "Privacy-Shield Payments — TypeScript SDK for enterprise API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "keywords": ["stellar", "zk", "privacy", "payments", "usdc"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

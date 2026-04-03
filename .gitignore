@@ -1,0 +1,46 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Circuit build artifacts (large files)
+circuits/build/*.zkey
+circuits/build/*.ptau
+
+# Committed circuit artifacts (WASM + vkeys are committed)
+# circuits/build/*.wasm  <- these ARE committed
+# circuits/build/verification_key.json <- this IS committed
+
+# Database
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Keys — NEVER commit
+*.pem
+*.key
+deployer_keypair.json
