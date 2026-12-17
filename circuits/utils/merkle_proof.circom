@@ -29,7 +29,12 @@ template MerkleProof(levels) {
     hashes[0] <== leaf;
 
     component hashers[levels];
-    component selectors[levels][2];
+
+    // Left/right child selected from the current hash and its sibling.
+    // Declared outside the loop: circom only allows signal declarations
+    // in the template's initial scope.
+    signal left[levels];
+    signal right[levels];
 
     for (var i = 0; i < levels; i++) {
         // pathIndices[i] must be binary (0 or 1)
@@ -38,9 +43,6 @@ template MerkleProof(levels) {
         // Select left/right based on path index
         // if pathIndices[i] == 0: left = hashes[i], right = pathElements[i]
         // if pathIndices[i] == 1: left = pathElements[i], right = hashes[i]
-        signal left[levels];
-        signal right[levels];
-
         left[i] <== (pathElements[i] - hashes[i]) * pathIndices[i] + hashes[i];
         right[i] <== (hashes[i] - pathElements[i]) * pathIndices[i] + pathElements[i];
 

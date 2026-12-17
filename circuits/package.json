@@ -1,0 +1,21 @@
+{
+  "name": "privacy-shield-circuits",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Privacy-Shield Payments ZK circuits (circom 2.x + circomlib)",
+  "scripts": {
+    "compile": "npm run compile:commitment && npm run compile:transfer && npm run compile:balance",
+    "compile:commitment": "circom commitment.circom --r1cs --wasm --sym --output build -l node_modules",
+    "compile:transfer": "circom transfer_proof.circom --r1cs --wasm --sym --output build -l node_modules",
+    "compile:balance": "circom balance_proof.circom --r1cs --wasm --sym --output build -l node_modules",
+    "info": "snarkjs r1cs info build/transfer_proof.r1cs && snarkjs r1cs info build/balance_proof.r1cs",
+    "test": "node test/poseidon.test.mjs"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5"
+  },
+  "devDependencies": {
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.4"
+  }
+}
