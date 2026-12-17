@@ -19,6 +19,13 @@ mkdir -p "$BUILD_DIR" "$FRONTEND_CIRCUITS"
 command -v circom  &>/dev/null || { warn "circom not installed. Run: npm install -g circom"; exit 1; }
 command -v snarkjs &>/dev/null || { warn "snarkjs not installed. Run: npm install -g snarkjs"; exit 1; }
 
+# ── Check circuit dependencies (circomlib) ───────────────────────────────────
+if [ ! -d "$CIRCUITS_DIR/node_modules/circomlib" ]; then
+  log "Installing circuit dependencies (circomlib)…"
+  (cd "$CIRCUITS_DIR" && npm install)
+  ok "circomlib installed"
+fi
+
 echo ""
 echo "  ⚡ Privacy-Shield — ZK Circuit Compilation"
 echo "  ==========================================="
@@ -31,7 +38,8 @@ compile_circuit() {
   circom "$CIRCUITS_DIR/$name.circom" \
     --r1cs --wasm --sym \
     --output "$BUILD_DIR" \
-    --prime bn128
+    --prime bn128 \
+    -l "$CIRCUITS_DIR/node_modules"
   ok "$name compiled → $BUILD_DIR/$name.r1cs"
 }
 

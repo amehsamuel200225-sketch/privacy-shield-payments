@@ -26,7 +26,7 @@ pragma circom 2.1.6;
  *   - nonce             : note nonce
  *   - spending_key      : prover's secret (proves ownership)
  *
- * Compile: circom disclosure_proof.circom --r1cs --wasm --sym -l node_modules/circomlib/circuits
+ * Compile: circom disclosure_proof.circom --r1cs --wasm --sym -l node_modules
  */
 
 include "circomlib/circuits/poseidon.circom";

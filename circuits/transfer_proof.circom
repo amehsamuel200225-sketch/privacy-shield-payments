@@ -3,7 +3,7 @@ pragma circom 2.1.6;
 /*
  * Phase 2 — Full Production Transfer Proof Circuit
  * Uses real circomlib Poseidon + range checks + fee support
- * Compile: circom transfer_proof.circom --r1cs --wasm --sym -l node_modules/circomlib/circuits
+ * Compile: circom transfer_proof.circom --r1cs --wasm --sym -l node_modules
  */
 
 include "circomlib/circuits/poseidon.circom";

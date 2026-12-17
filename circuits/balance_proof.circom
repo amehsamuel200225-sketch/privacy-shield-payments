@@ -1,6 +1,7 @@
 pragma circom 2.1.6;
 
-include "./utils/poseidon.circom";
+// Real circomlib Poseidon (dependency: `npm install` in circuits/)
+include "circomlib/circuits/poseidon.circom";
 include "./utils/merkle_proof.circom";
 
 /*
@@ -39,17 +40,17 @@ template BalanceProof(levels) {
     signal input pathIndices[levels];
 
     // ── Derive public key ──────────────────────────────────────────────────
-    component pk_derive = Poseidon2();
-    pk_derive.in[0] <== spending_key;
-    pk_derive.in[1] <== spending_key;
+    component pk_derive = Poseidon(2);
+    pk_derive.inputs[0] <== spending_key;
+    pk_derive.inputs[1] <== spending_key;
     signal owner_pk;
     owner_pk <== pk_derive.out;
 
     // ── Compute commitment ─────────────────────────────────────────────────
-    component commit = Poseidon3();
-    commit.in[0] <== amount;
-    commit.in[1] <== owner_pk;
-    commit.in[2] <== nonce;
+    component commit = Poseidon(3);
+    commit.inputs[0] <== amount;
+    commit.inputs[1] <== owner_pk;
+    commit.inputs[2] <== nonce;
 
     // ── Verify Merkle inclusion ────────────────────────────────────────────
     component merkle = MerkleProof(levels);
